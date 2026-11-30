@@ -1,7 +1,7 @@
 /* Kene Okwoli portfolio: single stylesheet, no build step */
 
 :root {
-  --bg: #f5f4ef;
+  --bg: #ffffff;
   --surface: #ffffff;
   --ink: #15171c;
   --muted: #5d6370;
@@ -13,8 +13,6 @@
   --radius: 10px;
   --max: 1160px;
 }
-
-  --bg: #D3D3D3;
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -197,6 +195,7 @@ footer p { color: var(--muted); margin: 0; }
 .g-grid { columns: 3 260px; column-gap: 16px; }
 .g-item { break-inside: avoid; margin: 0 0 16px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .g-item img { width: 100%; height: auto; cursor: zoom-in; }
+.g-item video { width: 100%; height: auto; display: block; background: #000; }
 .g-item img:not(.loaded) { min-height: 180px; background: var(--line); }
 .g-item .ph { aspect-ratio: 4 / 3; min-height: 0; }
 .g-item figcaption { padding: 8px 12px 10px; font-size: 13px; color: var(--muted); }

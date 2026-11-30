@@ -34,12 +34,15 @@ window.PROJECTS = [
     video: { id: "WmzaVyjg9OY", vertical: true },
     cover: "images/myomimic/cover.jpg",
     gallery: [
-      { src: "images/myomimic/01.jpg", cap: "Fully assembled InMoov hand" },
-      { src: "images/myomimic/02.jpg", cap: "EMG sensor placement around the forearm" },
-      { src: "images/myomimic/03.jpg", cap: "Transmitter ESP32 and sensor wiring" },
-      { src: "images/myomimic/04.jpg", cap: "Raw vs filtered EMG (MATLAB)" },
-      { src: "images/myomimic/05.jpg", cap: "Tendon routing and servo mounting" },
-      { src: "images/myomimic/06.jpg", cap: "Gesture classification results" }
+      { video: "images/myomimic/servo-test.mp4", cap: "Servo test: forearm pulleys driving the tendons" },
+      { src: "images/myomimic/01.jpg", cap: "Pinch classified and executed (gesture 2)" },
+      { src: "images/myomimic/02.jpg", cap: "Fist classified and executed (gesture 1)" },
+      { src: "images/myomimic/03.jpg", cap: "Peace classified and executed (gesture 3)" },
+      { src: "images/myomimic/04.jpg", cap: "Full arm assembled with the servo bed exposed" },
+      { src: "images/myomimic/05.jpg", cap: "Five servos mounted in the forearm" },
+      { src: "images/myomimic/06.jpg", cap: "Tendons routed through the palm and fingers" },
+      { src: "images/myomimic/07.jpg", cap: "Printed servo mount fitted inside the forearm shell" },
+      { src: "images/myomimic/08.jpg", cap: "Printed finger segments and wrist parts before assembly" }
     ],
     results: [
       { v: "83.33%", l: "Overall accuracy (35/42 trials)" },
@@ -105,13 +108,22 @@ window.PROJECTS = [
     video: { id: "owJRCTvDJKI" },
     cover: "images/dor-15/cover.jpg",
     gallery: [
-      { src: "images/dor-15/01.jpg", cap: "Assembled hexapod" },
-      { src: "images/dor-15/02.jpg", cap: "Leg and servo assembly" },
-      { src: "images/dor-15/03.jpg", cap: "Rotating head and sensor mounts" },
-      { src: "images/dor-15/04.jpg", cap: "Electronics: Pico and PCA9685" },
-      { src: "images/dor-15/05.png", cap: "Fusion 360 rotating component plate" },
-      { src: "images/dor-15/06.png", cap: "Servo dictionary structure" },
-      { src: "images/dor-15/07.png", cap: "Behaviour state machine" }
+      { src: "images/dor-15/01.jpg", cap: "Wings open: the predator response pose" },
+      { src: "images/dor-15/02.jpg", cap: "Full assembly in Fusion 360" },
+      { src: "images/dor-15/03.jpg", cap: "CAD assembly with the wings open" },
+      { src: "images/dor-15/04.jpg", cap: "Rotating component plate and sensor mounts in Fusion 360" },
+      { src: "images/dor-15/05.jpg", cap: "Plate design: PCA9685 standoffs and ultrasonic sensor mounts" },
+      { src: "images/dor-15/06.jpg", cap: "Printed component plate with the Raspberry Pi Pico fitted" },
+      { src: "images/dor-15/07.jpg", cap: "Head shell with the BH1750 light sensor and dual HC-SR04s" },
+      { src: "images/dor-15/08.jpg", cap: "BH1750 light sensor mounted above the ultrasonic sensors" },
+      { src: "images/dor-15/09.jpg", cap: "Leg servos mounted to the printed body" },
+      { src: "images/dor-15/10.jpg", cap: "Whiteboard planning: servo numbering and joint angle ranges" },
+      { src: "images/dor-15/11.jpg", cap: "Gait planning: servo angles for each walking position" },
+      { src: "images/dor-15/12.jpg", cap: "Wiring the PCA9685 driver and Pico on a test stand" },
+      { src: "images/dor-15/13.jpg", cap: "Integration testing with every servo labelled by channel" },
+      { src: "images/dor-15/14.jpg", cap: "Front view during behaviour testing" },
+      { src: "images/dor-15/15.jpg", cap: "Final assembly with the dome and rotating head" },
+      { src: "images/dor-15/16.jpg", cap: "Completed robot with the dome closed" }
     ],
     results: [
       { v: "15", l: "Servos coordinated" },

@@ -121,7 +121,9 @@
         ${p.gallery && p.gallery.length ? `
         <section class="gallery">
           <h2>Gallery</h2>
-          <div class="g-grid">${p.gallery.map(g => `<figure class="g-item">${img(g.src, g.cap || p.title, "zoom")}${g.cap ? `<figcaption>${esc(g.cap)}</figcaption>` : ""}</figure>`).join("")}</div>
+          <div class="g-grid">${p.gallery.map(g => `<figure class="g-item">${g.video
+            ? `<video src="${esc(g.video)}" autoplay muted loop playsinline preload="metadata"></video>`
+            : img(g.src, g.cap || p.title, "zoom")}${g.cap ? `<figcaption>${esc(g.cap)}</figcaption>` : ""}</figure>`).join("")}</div>
         </section>` : ""}
         <nav class="p-nav">
           <a href="project.html#${esc(prev.slug)}"><small>&larr; Previous</small>${esc(prev.title)}</a>
@@ -143,7 +145,7 @@
   /* ---------------- Lightbox ---------------- */
   let lbItems = [];
   function setupLightbox(p) {
-    lbItems = [{ src: p.cover, cap: p.title }, ...(p.gallery || [])];
+    lbItems = [{ src: p.cover, cap: p.title }, ...(p.gallery || []).filter(g => g.src)];
     if (setupLightbox.done) return; setupLightbox.done = true;
     const lb = $("#lightbox"), lbImg = $("#lb-img"), lbCap = $("#lb-cap");
     const items = { get length() { return lbItems.length; } };
