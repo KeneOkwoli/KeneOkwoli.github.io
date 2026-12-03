@@ -253,7 +253,7 @@ window.PROJECTS = [
     subtitle: "Satellite-to-Ground Station Telemetry System",
     category: "University",
     year: "2026",
-    featured: true,
+    featured: false,
     short: "Two STM32 Nucleo boards exchanging encrypted 5-byte telemetry over Zigbee, with EEPROM logging and live LDR sensing.",
     lede: "Embedded C firmware for two STM32 Nucleo-F411RE boards: one simulates a Low Earth Orbit satellite, the other a ground station that decrypts, logs and acknowledges every packet.",
     tags: ["STM32", "C / HAL", "Zigbee", "I2C", "AES-128"],
@@ -786,6 +786,7 @@ window.PROJECTS = [
     slug: "lcd-message-box",
     title: "LCD Message Box",
     subtitle: "Animated Affirmation Display",
+    featured: true,
     category: "Personal",
     short: "A Raspberry Pi Pico device with scrolling LCD messages, matrix-scanned buttons and servo choreography.",
     lede: "An interactive gift that shows encouraging messages with animated scrolling synchronised to servo movement.",
@@ -878,9 +879,12 @@ window.PROJECTS = [
     github: "",
     cover: "images/light-fixture-mount/cover.jpg",
     gallery: [
-      { src: "images/light-fixture-mount/01.jpg", cap: "The failed original" },
-      { src: "images/light-fixture-mount/02.png", cap: "Fusion 360 redesign" },
-      { src: "images/light-fixture-mount/03.jpg", cap: "Printed replacement fitted" }
+      { src: "images/light-fixture-mount/01.jpg", cap: "The failed original: cracked through where the upright meets the base" },
+      { src: "images/light-fixture-mount/02.jpg", cap: "Snapped clean off at the sharp joint" },
+      { src: "images/light-fixture-mount/03.jpg", cap: "Broken base measured on the cutting mat for the redesign" },
+      { src: "images/light-fixture-mount/cad.jpg", cap: "Fusion 360 redesign, keeping the slotted holes and spoked boss, with a fillet added at the joint" },
+      { src: "images/light-fixture-mount/04.jpg", cap: "Redesigned mount sliced and ready to print" },
+      { src: "images/light-fixture-mount/cover.jpg", cap: "The reprinted replacement mount, with the filleted joint" }
     ],
     facts: {
       Software: "Fusion 360",
