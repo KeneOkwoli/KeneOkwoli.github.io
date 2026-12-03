@@ -494,10 +494,15 @@ window.PROJECTS = [
     lede: "A convolutional neural network that classifies static ASL hand gestures and reconstructs words, with a focus on understanding generalisation and domain shift outside the dataset.",
     tags: ["PyTorch", "CNN", "OpenCV", "Computer vision"],
     github: "https://github.com/KeneOkwoli/CNN-Based-Sign-Language-Recognition",
+    coverFit: "contain",
     cover: "images/cnn-sign-language/cover.png",
     gallery: [
+      { src: "images/cnn-sign-language/data-p.png", cap: "Training and test data examples for the letter P, across varied backgrounds and lighting" },
+      { src: "images/cnn-sign-language/data-w.png", cap: "Training and test data examples for the letter W" },
+      { src: "images/cnn-sign-language/comparison.png", cap: "Published precision and recall for SVM, random forest, k-NN and CNN approaches" },
       { src: "images/cnn-sign-language/01.png", cap: "Training log: loss, accuracy, precision and recall per epoch" },
-      { src: "images/cnn-sign-language/02.png", cap: "Word decoding from pre-captured images" }
+      { src: "images/cnn-sign-language/02.png", cap: "Word decoding from pre-captured images" },
+      { src: "images/cnn-sign-language/webcam-capture.png", cap: "Live webcam testing: the user sets how many gestures to capture, then each frame is taken and classified" }
     ],
     results: [
       { v: "94%", l: "Classification accuracy" },
@@ -519,7 +524,7 @@ window.PROJECTS = [
       { h: "Evaluation", ul: [
         "<b>Validation:</b> metrics improved steadily without severe overfitting.",
         "<b>Pre-captured images:</b> decoded words such as \"hello\", with confusion between similar gestures such as L and Y.",
-        "<b>Webcam:</b> accuracy dropped due to domain shift (lighting, angle and background) rather than classic overfitting."
+        "<b>Webcam:</b> the program asks how many gestures to capture, then takes each frame from the camera on a key press and classifies it. Accuracy dropped here due to domain shift (lighting, angle and background) rather than classic overfitting."
       ]},
       { h: "Key learnings", ul: [
         "High validation accuracy does not guarantee real-world robustness.",
@@ -543,6 +548,9 @@ window.PROJECTS = [
     coverFit: "contain",
     cover: "images/behaviour-based-robot/cover.png",
     gallery: [
+      { src: "images/behaviour-based-robot/06.png", cap: "The Khepera III robot in Webots" },
+      { src: "images/behaviour-based-robot/05.png", cap: "Path traced during a run across the food and water areas" },
+      { src: "images/behaviour-based-robot/flowchart.png", cap: "State machine flowchart" },
       { src: "images/behaviour-based-robot/01.png", cap: "RGB thresholds defined for food (dark green) and water (blue)" },
       { src: "images/behaviour-based-robot/02.png", cap: "State machine code: switching from Free Roam when thirst or hunger drop" },
       { src: "images/behaviour-based-robot/03.png", cap: "Console output: thirst crosses its threshold and the robot switches to Search Water" },
@@ -591,7 +599,9 @@ window.PROJECTS = [
     coverFit: "contain",
     cover: "images/scara-kinematics/cover.png",
     gallery: [
-],
+      { src: "images/scara-kinematics/cover.png", cap: "Teaching-mode simulation of the SCARA arm in MATLAB" },
+      { src: "images/scara-kinematics/derivation.png", cap: "Hand-derived DH transformation matrices, from T1 to the full transform" }
+    ],
     facts: {
       Software: "MATLAB, Peter Corke's Robotics Toolbox (RTB 10.4)",
       Hardware: "SCARA RRP, 3 DOF (simulated)",
