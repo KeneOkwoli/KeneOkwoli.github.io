@@ -13,9 +13,9 @@ window.SITE = {
   name: "Kene Okwoli",
   role: "Robotics and Embedded Systems Engineer",
   github: "https://github.com/KeneOkwoli",
-  email: "",      // e.g. "kene@example.com"  (hidden while empty)
-  linkedin: "",   // e.g. "https://www.linkedin.com/in/your-handle"  (hidden while empty)
-  cv: ""          // e.g. "assets/Kene_Okwoli_CV.pdf"  (hidden while empty)
+  email: "keneokwoli@gmail.com",      // e.g. "kene@example.com"  (hidden while empty)
+  linkedin: "https://www.linkedin.com/in/kenechukwu-okwoli-957985224",   // e.g. "https://www.linkedin.com/in/your-handle"  (hidden while empty)
+  cv: "assets/Kene_Okwoli_CV.pdf"          // e.g. "assets/Kene_Okwoli_CV.pdf"  (hidden while empty)
 };
 
 window.PROJECTS = [
@@ -38,8 +38,8 @@ window.PROJECTS = [
       { src: "images/myomimic/01.jpg", cap: "Pinch classified and executed (gesture 2)" },
       { src: "images/myomimic/02.jpg", cap: "Fist classified and executed (gesture 1)" },
       { src: "images/myomimic/03.jpg", cap: "Peace classified and executed (gesture 3)" },
-      { src: "images/myomimic/04.jpg", cap: "Full arm assembled with the servo bed exposed" },
-      { src: "images/myomimic/05.jpg", cap: "Five servos mounted in the forearm" },
+      { src: "images/myomimic/04.jpg", cap: "Full arm with the servo bed exposed (early test build with Parallax servos; the final build uses MG996Rs)" },
+      { src: "images/myomimic/05.jpg", cap: "Five servos mounted in the forearm during early testing (Parallax servos, later replaced with MG996Rs)" },
       { src: "images/myomimic/06.jpg", cap: "Tendons routed through the palm and fingers" },
       { src: "images/myomimic/07.jpg", cap: "Printed servo mount fitted inside the forearm shell" },
       { src: "images/myomimic/08.jpg", cap: "Printed finger segments and wrist parts before assembly" }
@@ -166,6 +166,88 @@ window.PROJECTS = [
 
   /* ---------------------------------------------------------- */
   {
+    slug: "pokedex",
+    title: "Pokedex Handheld",
+    subtitle: "ESP32-P4 Handheld with Custom PCBs (In Development)",
+    category: "Personal",
+    year: "2026",
+    featured: true,
+    short: "A hinged handheld built around an ESP32-P4, with three custom KiCad PCBs, a 4-inch screen, a camera and a printed enclosure.",
+    lede: "A working Pokedex built from the ground up: three custom PCBs, a Fusion 360 enclosure with a hinged lid, and ESP32-P4 firmware that recognises all 151 original Pokemon with an on-device neural network. Version 1.1, still in development.",
+    tags: ["ESP32-P4", "KiCad", "Fusion 360", "PCB design", "In development"],
+    github: "https://github.com/KeneOkwoli/PokedexCNN",
+    cover: "images/pokedex/cover.jpg",
+    gallery: [
+      { video: "images/pokedex/menu-demo.mp4", cap: "Menu interface running on the screen, navigated with the button PCB" },
+      { video: "images/pokedex/lid-hinge.mp4", cap: "Lid hinge motion in the Fusion 360 assembly" },
+      { src: "images/pokedex/01.jpg", cap: "First printed body with the screen fitted" },
+      { src: "images/pokedex/02.jpg", cap: "Printed base with standoffs and component pockets" },
+      { src: "images/pokedex/03.jpg", cap: "Internal layout: LED board, control board, speaker and button board" },
+      { src: "images/pokedex/04.jpg", cap: "Section view showing the PCBs inside the body" },
+      { src: "images/pokedex/17.jpg", cap: "Enclosure with the 4-inch screen and custom keycaps" },
+      { src: "images/pokedex/05.jpg", cap: "Camera lens, status LEDs and speaker grille on the top face" },
+      { src: "images/pokedex/06.jpg", cap: "Side view with the power switch and lid catch" },
+      { src: "images/pokedex/07.jpg", cap: "Camera Module 3 centred inside the LED ring diffuser" },
+      { src: "images/pokedex/08.jpg", cap: "Fabricated button PCB with MX Blue switches fitted" },
+      { src: "images/pokedex/09.jpg", cap: "Switches soldered on the back of the button PCB" },
+      { src: "images/pokedex/10.jpg", cap: "Button PCB v1.0 layout in KiCad" },
+      { src: "images/pokedex/11.jpg", cap: "Button PCB 3D view with switches" },
+      { src: "images/pokedex/12.jpg", cap: "Button PCB with the GPIO header labelled" },
+      { src: "images/pokedex/13.jpg", cap: "Control board v1.1 layout: ESP32-P4, charger, INA219 and connectors" },
+      { src: "images/pokedex/14.jpg", cap: "Control board v1.1 3D view" },
+      { src: "images/pokedex/15.jpg", cap: "LED board v1.1 layout" },
+      { src: "images/pokedex/16.jpg", cap: "LED board v1.1 3D view" }
+    ],
+    results: [
+      { v: "151", l: "Species recognised on-device" },
+      { v: "3", l: "Custom PCBs designed in KiCad" },
+      { v: "INT8", l: "MobileNetV2 running on the ESP32-P4" }
+    ],
+    facts: {
+      Hardware: "Waveshare ESP32-P4-WIFI6, Raspberry Pi Camera Module 3 (IMX708), Waveshare 4-inch DSI touch screen, WS2812 LED ring, INA219 power monitor, BQ25185 charger, STEMMA speaker, 3000 mAh battery, KW12 lid microswitch, MX Blue switches",
+      Software: "ESP-IDF 6.1, LVGL 9.3, ESP-DL, KiCad, Fusion 360",
+      Skills: "Multi-board PCB design, embedded ML deployment, embedded UI, enclosure and hinge design, power monitoring",
+      Versions: "v1 ran on a Raspberry Pi 3A+ (see the GitHub repository). v1.1 moves to the ESP32-P4 with custom PCBs"
+    },
+    sections: [
+      { h: "Overview", p: [
+        "A handheld Pokedex with a hinged lid, a 4-inch screen, a camera and six mechanical-switch buttons. The electronics are split across three boards I designed in KiCad, and the enclosure was modelled in Fusion 360 around the real component models so everything fits before printing.",
+        "Version 1 ran on a Raspberry Pi 3A+. Version 1.1 moves everything onto an ESP32-P4, which meant porting the interface and running the recognition model directly on the microcontroller."
+      ]},
+      { h: "Recognition", ul: [
+        "A MobileNetV2 network, quantised to INT8 and run with ESP-DL, turns a 224 x 224 camera crop into a 128-number embedding.",
+        "The embedding is compared by cosine similarity with stored prototypes, three per species, for all 151 original Pokemon. The best match ranks the answer, and a score below a set threshold means the scan is not a Pokemon it knows.",
+        "The camera is a Raspberry Pi Camera Module 3 (IMX708), with its own tuning for white balance and 50 Hz anti-flicker."
+      ]},
+      { h: "Hardware architecture", ul: [
+        "<b>Button PCB (v1.0):</b> my first KiCad board. Six MX Blue switches for up, down, left, right, A and B, each with a series resistor, broken out to a header mapped to individual GPIO pins. Fabricated by JLCPCB and fully working.",
+        "<b>Control board (v1.1):</b> carries the ESP32-P4, a BQ25185 battery charger, an INA219 current and voltage monitor, and connectors for the screen, speaker, lid switch, power switch, LEDs and buttons. A copper-free keep-out sits under the module antenna.",
+        "<b>LED board (v1.1):</b> red, yellow, green and blue status LEDs with 330 ohm resistors, plus a connector for the WS2812 ring around the camera.",
+        "<b>Enclosure:</b> base, body and hinged lid on a revolute joint, M2 screw mounts for every board, a lid microswitch, speaker grille and a diffuser around the camera."
+      ]},
+      { h: "Firmware features", ul: [
+        "Interface built with LVGL: Scan, Kanto Dex, My Team, PC Box, Bag, Shop, Gym Badges and Settings.",
+        "Save system in flash storing every catch, a party of six and five PC boxes.",
+        "After a scan, it plays the Pokemon's cry and reads out its Pokedex entry, with the blue LED flashing.",
+        "Closing the lid puts it to sleep with an animation; opening it returns to the last screen.",
+        "During development the screen was streamed to a browser over WiFi, so the interface could be tested before the display driver worked."
+      ]},
+      { h: "Current status", ul: [
+        "Button PCB fabricated, assembled and fully working.",
+        "Interface and recognition running on the ESP32-P4.",
+        "First enclosure printed and the screen test-fitted.",
+        "Control and LED boards ordered and awaiting delivery."
+      ]},
+      { h: "Next steps", ul: [
+        "Bring up the control and LED boards and move off the breadboard wiring.",
+        "Fit everything into the enclosure and refine the print.",
+        "Add the battery monitoring and LED ring drivers."
+      ]}
+    ],
+  },
+
+  /* ---------------------------------------------------------- */
+  {
     slug: "orbitallink",
     title: "OrbitalLink",
     subtitle: "Satellite-to-Ground Station Telemetry System",
@@ -219,21 +301,73 @@ window.PROJECTS = [
 
   /* ---------------------------------------------------------- */
   {
+    slug: "electronics-practice",
+    title: "Circuit Prototyping and Soldering",
+    subtitle: "555 Timer, Christmas Tree PCB and Robot Control Board",
+    category: "University",
+    short: "From Multisim simulation to breadboard, veroboard and soldered PCBs, finishing with a compact Pico control board for sensors and a servo.",
+    lede: "Electronics Practice coursework covering the full prototyping path: simulate, breadboard, then build compact soldered boards and test them with a multimeter before power-up.",
+    tags: ["Multisim", "Veroboard", "Soldering", "Raspberry Pi Pico", "Testing"],
+    github: "",
+    cover: "images/electronics-practice/cover.jpg",
+    gallery: [
+      { src: "images/electronics-practice/01.png", cap: "555 timer in astable mode, simulated in Multisim" },
+      { src: "images/electronics-practice/02.jpg", cap: "555 timer on a breadboard with a 5V regulator" },
+      { src: "images/electronics-practice/03.jpg", cap: "Compact veroboard version running from a 9V battery" },
+      { src: "images/electronics-practice/04.jpg", cap: "Soldered Christmas tree PCB" },
+      { src: "images/electronics-practice/05.jpg", cap: "Robot control board on veroboard with a shared ground track" },
+      { src: "images/electronics-practice/06.jpg", cap: "Underside: track breaks between the Pico pins" },
+      { src: "images/electronics-practice/07.jpg", cap: "Control board with the Pico, servo and sensors connected" }
+    ],
+    facts: {
+      Hardware: "NE555 timer, 5V regulator, Christmas tree PCB kit, Raspberry Pi Pico, servo, ambient light sensor, ultrasonic sensor, veroboard",
+      Software: "Multisim, MicroPython",
+      Skills: "Circuit simulation, through-hole soldering, veroboard layout, continuity testing, design for assembly"
+    },
+    sections: [
+      { h: "555 timer", ul: [
+        "Simulated a 555 timer in astable mode in Multisim, varying the resistor and capacitor values to see how they change the LED blink rate.",
+        "Built it on a breadboard with a 5V regulator so it could run safely from a 9V battery, then rebuilt it on veroboard as small as possible."
+      ]},
+      { h: "Christmas tree PCB", ul: [
+        "Soldered capacitors, transistors, resistors and LEDs, taking care with the polarity of the capacitors and transistors.",
+        "Inspected every joint under a magnifier for bridges, then continuity-tested each connection with a multimeter before connecting the battery. Every LED lit first time."
+      ]},
+      { h: "Robot control board", ul: [
+        "Planned every connection and voltage requirement from the datasheets before soldering, for a Pico, servo, ambient light sensor and ultrasonic sensor.",
+        "Ran all grounds along one track and kept the 5V and 3.3V lines separate, so the light sensor stayed on 3.3V.",
+        "Cut track breaks between the Pico pins to prevent shorts, continuity-tested the power and ground lines, then wrote MicroPython that drives the servo from the sensor readings."
+      ]},
+      { h: "Key learnings", ul: [
+        "Grouping components by voltage early simplifies soldering and reduces errors.",
+        "Compactness has to be traded against soldering access and the risk of bridged tracks.",
+        "Consistent pin spacing and logical grouping make boards easier to assemble."
+      ]}
+    ]
+  },
+
+  /* ---------------------------------------------------------- */
+  {
     slug: "robotic-arm-pcb",
     title: "Robotic Arm Control PCB",
     subtitle: "Custom Controller Board for a 6-DOF Arm",
     category: "University",
-    featured: true,
+    featured: false,
     short: "STM32-based board design integrating USB-C power, servo and DC motor drive, encoders, limit switches and thermal monitoring.",
     lede: "Schematic capture and layout for a single board that controls every joint of a 6-DOF robotic arm, designed for low-cost manufacture.",
     tags: ["PCB design", "DesignSpark", "STM32", "USB-C", "Motor drive"],
     github: "",
-    cover: "images/robotic-arm-pcb/cover.png",
+    video: { id: "-jEo5k2Vdvk" },
+    cover: "images/robotic-arm-pcb/cover.jpg",
     gallery: [
-      { src: "images/robotic-arm-pcb/01.png", cap: "Schematic: power and USB-C" },
-      { src: "images/robotic-arm-pcb/02.png", cap: "Schematic: MCU and peripherals" },
-      { src: "images/robotic-arm-pcb/03.png", cap: "Schematic: motor and sensor connectors" },
-      { src: "images/robotic-arm-pcb/04.png", cap: "Board layout" }
+      { src: "images/robotic-arm-pcb/01.png", cap: "Board layout in DesignSpark PCB" },
+      { src: "images/robotic-arm-pcb/02.png", cap: "Full schematic overview" },
+      { src: "images/robotic-arm-pcb/03.png", cap: "Power: USB-C input and 3.3V regulator" },
+      { src: "images/robotic-arm-pcb/04.png", cap: "STM32F107 microcontroller pin mapping" },
+      { src: "images/robotic-arm-pcb/05.png", cap: "Motor outputs: servo headers and H-bridge" },
+      { src: "images/robotic-arm-pcb/06.png", cap: "Rotary encoder inputs" },
+      { src: "images/robotic-arm-pcb/07.png", cap: "LM92 temperature sensor circuit" },
+      { src: "images/robotic-arm-pcb/08.jpg", cap: "PCBWay quote for a five-board run" }
     ],
     results: [
       { v: "100-pin", l: "STM32F107 MCU" },
@@ -278,17 +412,18 @@ window.PROJECTS = [
     github: "https://github.com/KeneOkwoli/ClockProject",
     cover: "images/digital-clock/cover.jpg",
     gallery: [
-      { src: "images/digital-clock/01.jpg", cap: "Finished clock" },
-      { src: "images/digital-clock/02.jpg", cap: "Assembled PCB" },
-      { src: "images/digital-clock/03.jpg", cap: "Enclosure and battery compartment" },
-      { src: "images/digital-clock/04.jpg", cap: "Internal layout" },
-      { src: "images/digital-clock/05.png", cap: "PCB layout in DesignSpark" },
-      { src: "images/digital-clock/06.png", cap: "Schematic" },
-      { src: "images/digital-clock/07.jpg", cap: "Clock in a dark room" }
+      { video: "images/digital-clock/dimming-demo.mp4", cap: "Dimming demo: the display fades when the room goes dark" },
+      { src: "images/digital-clock/01.jpg", cap: "Fully assembled: RTC, display, battery and PCB inside the enclosure" },
+      { src: "images/digital-clock/02.jpg", cap: "Printed enclosure with heat-set brass inserts" },
+      { src: "images/digital-clock/03.jpg", cap: "Fabricated PCB with the DS3231 RTC and wiring fitted" },
+      { src: "images/digital-clock/04.jpg", cap: "Breadboard prototype driving the 7-segment display" },
+      { src: "images/digital-clock/05.jpg", cap: "PCB layout in DesignSpark" },
+      { src: "images/digital-clock/06.jpg", cap: "Enclosure CAD model with the PCB and RTC" },
+      { src: "images/digital-clock/07.png", cap: "Final PCB layout: Beetle, RTC, display header, LDR, switch and 9V input" }
     ],
     facts: {
-      Hardware: "Beetle RP2040, DS3231 RTC, M5Stack 7-segment unit, LDR divider, custom PCB, 9V battery, PLA enclosure",
-      Software: "Arduino IDE, DesignSpark PCB",
+      Hardware: "Beetle RP2040, DS3231 RTC, M5Stack 7-segment unit, LDR divider, custom PCB with a 5V voltage regulator and slide toggle switch, 9V battery, PLA enclosure",
+      Software: "MicroPython (Thonny), DesignSpark PCB",
       Skills: "Driver development, PCB design and bring-up, enclosure design, soldering"
     },
     sections: [
@@ -297,9 +432,9 @@ window.PROJECTS = [
       ]},
       { h: "Process", ul: [
         "<b>Hardware:</b> DS3231 and display on the I2C bus, with an LDR voltage divider for analogue light readings.",
-        "<b>Custom I2C driver:</b> the M5Stack 7-segment unit had no Arduino support, so I wrote my own command set using the Wire library to set digits, update segments, control brightness and refresh the display.",
+        "<b>Custom I2C driver:</b> the M5Stack 7-segment unit had no ready-made driver for the RP2040, so I wrote my own MicroPython I2C commands to set digits, update segments, control brightness and refresh the display.",
         "<b>Adaptive display:</b> a light threshold switches the display to a fade transition in dark rooms.",
-        "<b>PCB and enclosure:</b> designed a small PCB to mount the RP2040, RTC and LDR, had it fabricated through PCBWay and brought it up; the PLA enclosure has a removable divider so the battery can be changed without exposing the electronics."
+        "<b>PCB and enclosure:</b> designed a small PCB to mount the RP2040, RTC and LDR, with a 5V voltage regulator to run everything from the 9V battery and a slide toggle switch for power, had it fabricated through PCBWay and brought it up; the PLA enclosure has a removable divider so the battery can be changed without exposing the electronics."
       ]},
       { h: "Key learnings", ul: [
         "Enclosures must anticipate tolerances; early prints exposed screw alignment and fit issues.",
@@ -320,12 +455,18 @@ window.PROJECTS = [
     github: "https://github.com/KeneOkwoli/Embedded-Systems",
     cover: "images/rp2040-music-box/cover.jpg",
     gallery: [
-      { src: "images/rp2040-music-box/01.jpg", cap: "LED binary output" },
-      { src: "images/rp2040-music-box/02.jpg", cap: "Assembled music box" },
-      { src: "images/rp2040-music-box/03.jpg", cap: "PWM waveform on the oscilloscope" }
+      { src: "images/rp2040-music-box/01.jpg", cap: "Hand-drawn note sheet, A to G" },
+      { src: "images/rp2040-music-box/02.jpg", cap: "Pointer on A, with the note shown in binary on the status LEDs" },
+      { src: "images/rp2040-music-box/03.jpg", cap: "Pointer on C" },
+      { src: "images/rp2040-music-box/04.jpg", cap: "Pointer on D" },
+      { src: "images/rp2040-music-box/05.jpg", cap: "Pointer on E" },
+      { src: "images/rp2040-music-box/06.jpg", cap: "Pointer on F" },
+      { src: "images/rp2040-music-box/07.jpg", cap: "Pointer on G" },
+      { src: "images/rp2040-music-box/08.jpg", cap: "Calibrating the servo limits before tuning each note position" },
+      { src: "images/rp2040-music-box/09.jpg", cap: "Parallax servo and Cytron Maker Pi RP2040 on the mounting board" }
     ],
     facts: {
-      Hardware: "Maker RP2040, 8 LEDs, piezo buzzer, servo, custom note sheet",
+      Hardware: "Cytron Maker Pi RP2040 (on-board status LEDs and piezo buzzer), Parallax standard servo, hand-drawn note sheet",
       Software: "Forth (Zeptoforth, zeptocom.js)",
       Skills: "GPIO bitmasking, PWM register configuration, duty-cycle maths, oscilloscope validation"
     },
@@ -354,11 +495,10 @@ window.PROJECTS = [
     lede: "A convolutional neural network that classifies static ASL hand gestures and reconstructs words, with a focus on understanding generalisation and domain shift outside the dataset.",
     tags: ["PyTorch", "CNN", "OpenCV", "Computer vision"],
     github: "https://github.com/KeneOkwoli/CNN-Based-Sign-Language-Recognition",
-    cover: "images/cnn-sign-language/cover.jpg",
+    cover: "images/cnn-sign-language/cover.png",
     gallery: [
-      { src: "images/cnn-sign-language/01.png", cap: "Training and validation curves" },
-      { src: "images/cnn-sign-language/02.png", cap: "Word decoding from test images" },
-      { src: "images/cnn-sign-language/03.png", cap: "Webcam testing" }
+      { src: "images/cnn-sign-language/01.png", cap: "Training log: loss, accuracy, precision and recall per epoch" },
+      { src: "images/cnn-sign-language/02.png", cap: "Word decoding from pre-captured images" }
     ],
     results: [
       { v: "94%", l: "Classification accuracy" },
@@ -374,7 +514,8 @@ window.PROJECTS = [
       { h: "Process", ul: [
         "<b>Data:</b> an early dataset with uniform black backgrounds led the model to rely on background features, so I switched to a more varied dataset. Images were converted to greyscale and resized to 48 x 48.",
         "<b>Architecture:</b> three convolutional blocks (3 x 3 kernels, batch normalisation, ReLU, max-pooling) with dropout, a 512-neuron dense layer and a 27-class output.",
-        "<b>Training:</b> Adam and cross-entropy loss, tracking accuracy, precision and recall on a held-out validation split."
+        "<b>Training:</b> Adam and cross-entropy loss, tracking accuracy, precision and recall on a held-out validation split.",
+        "<b>Algorithm choice:</b> compared published precision and recall for SVM, random forest, k-NN and CNN approaches to gesture recognition; the CNN performed best on both, which set the direction for the project."
       ]},
       { h: "Evaluation", ul: [
         "<b>Validation:</b> metrics improved steadily without severe overfitting.",
@@ -475,7 +616,8 @@ window.PROJECTS = [
     github: "https://github.com/KeneOkwoli/Damped-Pendulum-Analysis",
     cover: "images/pendulum-system-id/cover.png",
     gallery: [
-      { src: "images/pendulum-system-id/01.png", cap: "Final annotated figure with computed parameters" }
+      { src: "images/pendulum-system-id/01.png", cap: "Raw X-axis acceleration data" },
+      { src: "images/pendulum-system-id/02.png", cap: "MATLAB analysis script" }
     ],
     facts: {
       Software: "MATLAB",
@@ -535,25 +677,36 @@ window.PROJECTS = [
     subtitle: "Variable-Altitude Buoyancy Drone Concept",
     category: "University",
     short: "A conceptual autonomous explorer for Jupiter's Great Red Spot, using buoyancy instead of propulsion for altitude control.",
-    lede: "A systems-level concept for long-duration atmospheric science on Jupiter, presented as an A1 research poster for the Mobile Robots and Drones module.",
-    tags: ["Systems design", "Autonomy", "Fusion 360", "Research poster"],
+    lede: "A systems-level concept for long-duration atmospheric science on Jupiter, presented as an A1 research poster, then tested as a MATLAB navigation simulation for the Mobile Robots and Drones module.",
     github: "https://github.com/KeneOkwoli/MobileRobots-StormCartographer-",
-    video: { id: "mjo2obXeeDI" },
-    cover: "images/storm-cartographer/cover.png",
-    gallery: [
-      { src: "images/storm-cartographer/01.png", cap: "A1 research poster" },
-      { src: "images/storm-cartographer/02.png", cap: "3D navigation concept" }
-    ],
+    cover: "images/storm-cartographer/cover.jpg",
     facts: {
-      Software: "Fusion 360, Adobe Illustrator / Canva",
-      Skills: "Systems design, autonomy architecture, fault tolerance, scientific communication"
+      Software: "MATLAB R2025b, Fusion 360, Adobe Illustrator / Canva",
+      Skills: "Systems design, path planning, sensor fusion, PID control, simulation, scientific communication"
     },
+    gallery: [
+      { src: "images/storm-cartographer/poster.jpg", cap: "A1 research poster" },
+      { src: "images/storm-cartographer/01.png", cap: "Simulated 3D path around obstacles to the goal" },
+      { src: "images/storm-cartographer/02.png", cap: "Buoyancy-driven altitude change over the mission" },
+      { src: "images/storm-cartographer/03.png", cap: "3D distance to the goal over time" },
+      { src: "images/storm-cartographer/04.png", cap: "Position error: IMU only vs fused with optical flow" },
+      { src: "images/storm-cartographer/05.png", cap: "Velocity components, including vertical buoyancy" }
+    ],
+    tags: ["MATLAB", "Sensor fusion", "Path planning", "Research poster"],
+    video: { id: "mjo2obXeeDI" },
     sections: [
       { h: "Process", ul: [
         "<b>Concept:</b> identified buoyancy-driven altitude control as more energy-efficient than propellers for long-endurance flight in Jupiter's layered atmosphere.",
         "<b>VAB mechanism:</b> adjusts internal gas volume or ballast to reach neutral buoyancy at target altitudes, riding wind currents horizontally.",
         "<b>Autonomy:</b> a sensor-driven stack that detects atmospheric layer transitions, avoids hazardous pressure gradients and executes planned science passes.",
         "<b>Fault tolerance:</b> redundant subsystems and a safe-mode protocol for sensor failures and communication dropouts."
+      ]},
+      { h: "Navigation simulation", ul: [
+        "<b>Built from first principles in MATLAB:</b> raycast obstacle sensor, potential field planner, IMU dead reckoning, optical flow model, sensor fusion and PID control, with no toolboxes.",
+        "<b>Sensor fusion:</b> a complementary filter weighting the IMU at 0.85 and optical flow at 0.15 corrects horizontal drift; vertical position relies more on the IMU, as there is no independent vertical velocity sensor.",
+        "<b>Buoyancy model:</b> altitude error drives a target vertical velocity, clamped to 0.4 m/s and damped to reflect slow, passive buoyancy control.",
+        "<b>Escape behaviour:</b> a random perturbation frees the drone when potential field forces cancel out in a local minimum.",
+        "<b>Result:</b> the drone reached the goal within its 0.3 m tolerance, and fusion kept position error well below IMU-only dead reckoning."
       ]},
       { h: "Key learnings", ul: [
         "Redundancy is far more effective designed in from the start than retrofitted.",
@@ -566,33 +719,53 @@ window.PROJECTS = [
   {
     slug: "voice-controlled-car",
     title: "Voice Controlled Car",
-    subtitle: "Speech-Driven Vehicle",
+    subtitle: "From Obstacle Avoidance to Speech Control, in Three Stages",
     category: "Personal",
-    short: "An Arduino Nano car driven by trained voice commands, later extended for the Visual and Spoken Interfaces module.",
-    lede: "A small vehicle controlled entirely by spoken commands such as forward, left, right and stop.",
-    tags: ["Arduino", "Voice recognition", "Servos", "HMI"],
+    short: "A robot car developed in three stages: Pico obstacle avoidance, a Nano voice test, then an ESP32 car with a speech-driven state machine.",
+    lede: "Started as an autonomous car that avoids obstacles and table edges, then gained voice control. The final ESP32 version, built for the Visual and Spoken Interfaces module, navigates on spoken commands and switches into sensor-driven behaviours.",
     github: "https://github.com/KeneOkwoli/Visual-and-Spoken-Interfaces",
-    video: { id: "mDlRB4VgWxE", start: 242 },
+    video: { id: "mDlRB4VgWxE" },
     cover: "images/voice-controlled-car/cover.jpg",
     gallery: [
-      { src: "images/voice-controlled-car/01.jpg", cap: "The car" }
+      { video: "images/voice-controlled-car/final-drive.mp4", sound: true, cap: "Stage 2: Nano test car responding to spoken commands (sound on)" },
+      { video: "images/voice-controlled-car/prototype-drive.mp4", sound: true, cap: "Stage 2: early voice control test (sound on)" },
+      { src: "images/voice-controlled-car/05.jpg", cap: "Stage 3: ESP32 car with the voice module fitted" },
+      { src: "images/voice-controlled-car/06.jpg", cap: "DFRobot DF2301Q voice recognition module" },
+      { src: "images/voice-controlled-car/07.png", cap: "Stage 3 wiring: ESP32, motor driver, DC motors, ultrasonic sensors and voice module" },
+      { src: "images/voice-controlled-car/08.png", cap: "Command handling as a finite state machine" },
+      { src: "images/voice-controlled-car/09.png", cap: "Serial monitor: command IDs and distance readings" },
+      { src: "images/voice-controlled-car/01.jpg", cap: "Stage 1: printed chassis with ultrasonic and IR sensors" },
+      { src: "images/voice-controlled-car/02.jpg", cap: "Stage 1: Raspberry Pi Pico, breadboard and continuous-rotation servos" },
+      { src: "images/voice-controlled-car/03.jpg", cap: "Stage 1: underside IR sensors for edge detection" },
+      { src: "images/voice-controlled-car/04.jpg", cap: "Stage 1: printed chassis parts before assembly" }
     ],
     facts: {
-      Hardware: "Arduino Nano, DFRobot Voice Recognition Module v3, 2x continuous-rotation servos, chassis, battery pack",
-      Software: "Arduino IDE",
-      Skills: "Servo control, I2C, embedded programming, voice-input debugging"
+      Hardware: "Stage 1: Raspberry Pi Pico, ultrasonic and IR sensors, continuous-rotation servos. Stage 2: Arduino Nano. Stage 3: ESP32 car, DFRobot DF2301Q voice module, motor driver, DC motors, ultrasonic sensors",
+      Software: "MicroPython (Pico), Arduino IDE (Nano and ESP32)",
+      Skills: "Speech interfaces, I2C, state machines, sensor integration, motor control, iterative prototyping"
     },
     sections: [
-      { h: "Process", ul: [
-        "<b>Voice module:</b> connected over I2C, trained with multiple samples per command and mapped the resulting command IDs to movement logic.",
-        "<b>Drive:</b> two continuous-rotation servos mapped to forward, reverse and pivoting behaviour, with stop at the 90 degree neutral pulse.",
-        "<b>Command logic:</b> each recognised command triggers the matching servo action in real time."
+      { h: "Stage 1: obstacle and edge avoidance", ul: [
+        "Built for a separate task without voice control: a printed chassis on a Raspberry Pi Pico with ultrasonic sensors to avoid obstacles and underside IR sensors to stop it driving off a table or platform."
+      ]},
+      { h: "Stage 2: voice control test", ul: [
+        "Added a DFRobot voice recognition module on an Arduino Nano to test whether the car could follow spoken commands: forward, back, left, right and stop.",
+        "Trained the command set and mapped each command ID to a drive action on the continuous-rotation servos."
+      ]},
+      { h: "Stage 3: final ESP32 design", ul: [
+        "Moved the voice module into the ESP32 robot car I use for teaching at London Robotics School.",
+        "<b>Speech:</b> the DF2301Q processes speech on the module and sends a numerical command ID to the ESP32 over I2C; a FIFO register means each command is handled once. Volume, mute and wake time are tuned to cope with motor noise.",
+        "<b>Control:</b> command IDs drive a finite state machine for Forward, Reverse, Stop, Object Recognition and Wander, controlling DC motors through a motor driver.",
+        "<b>Sensors:</b> ultrasonic distance readings feed the Object Recognition and Wander states, so the car keeps moving until it detects an object.",
+        "<b>Timing:</b> short 100 to 200 ms delays replaced blocking waits, so the car could keep listening for commands while acting."
       ]},
       { h: "Key learnings", ul: [
-        "Continuous-rotation servos simplify drive but need careful neutral calibration.",
-        "Recognition reliability improves significantly with consistent training samples."
+        "Pairing spoken commands with sensor-driven behaviours makes a speech interface much more useful than direct driving alone.",
+        "A finite state machine keeps speech events and sensor events from conflicting.",
+        "Recognition reliability depends heavily on training samples and on managing motor noise."
       ]}
-    ]
+    ],
+    tags: ["ESP32", "DF2301Q", "Voice control", "FSM", "Ultrasonic"],
   },
 
   /* ---------------------------------------------------------- */
@@ -607,12 +780,21 @@ window.PROJECTS = [
     github: "https://github.com/KeneOkwoli/MessageBox",
     cover: "images/lcd-message-box/cover.jpg",
     gallery: [
-      { src: "images/lcd-message-box/01.jpg", cap: "Finished message box" },
-      { src: "images/lcd-message-box/02.jpg", cap: "Internal wiring" },
-      { src: "images/lcd-message-box/03.jpg", cap: "Message display" }
+      { video: "images/lcd-message-box/final.mp4", cap: "Finished box: cycling messages with the three buttons" },
+      { video: "images/lcd-message-box/breadboard.mp4", cap: "Breadboard prototype scrolling messages" },
+      { src: "images/lcd-message-box/01.jpg", cap: "Finished enclosure on start-up" },
+      { src: "images/lcd-message-box/02.jpg", cap: "Enclosure CAD model with the LCD window, heart and button panel" },
+      { src: "images/lcd-message-box/03.jpg", cap: "Veroboard tracks laid in solder for the Pico, power and headers" },
+      { src: "images/lcd-message-box/04.jpg", cap: "Pico header pins soldered on the veroboard" },
+      { src: "images/lcd-message-box/05.jpg", cap: "Raspberry Pi Pico mounted with headers for the LCD, servo and buttons" },
+      { src: "images/lcd-message-box/06.jpg", cap: "Wiring test: Pico board to the I2C LCD and button panel" },
+      { src: "images/lcd-message-box/07.jpg", cap: "First message on the LCD from the veroboard build" },
+      { src: "images/lcd-message-box/08.jpg", cap: "Servo and button panel wiring with crimped connectors" },
+      { src: "images/lcd-message-box/09.jpg", cap: "Pico board screwed to the printed base" },
+      { src: "images/lcd-message-box/10.jpg", cap: "Inside the enclosure: LCD, servo and heat-set inserts" }
     ],
     facts: {
-      Hardware: "Raspberry Pi Pico, LCD1602 with PCF8574 backpack, servo, 3-button matrix",
+      Hardware: "Raspberry Pi Pico on custom veroboard, LCD1602 with I2C backpack, MG90S servo, 3-button panel, 3D-printed enclosure with heat-set inserts",
       Software: "MicroPython",
       Skills: "I2C, PWM, matrix scanning, animation timing, state management"
     },
@@ -621,6 +803,7 @@ window.PROJECTS = [
         "<b>Display driver:</b> PCF8574-based LCD1602 driver in 4-bit mode, with word-aware pagination across two 16-character lines.",
         "<b>Animation:</b> three scrolling modes (next, previous, random) synchronised with servo movement across 33 animation frames.",
         "<b>Buttons:</b> matrix scanning on three GPIOs with debouncing and release detection.",
+        "<b>Build:</b> moved from breadboard to a soldered veroboard carrying the Pico and headers, then fitted everything into a Fusion 360 enclosure with brass heat-set inserts and a servo-driven heart on top.",
         "<b>Debugging:</b> I2C bus scanning confirmed the LCD address (0x27) and revealed that GPIO 18/19 needed I2C(1), not I2C(0)."
       ]},
       { h: "Key learnings", ul: [
@@ -642,10 +825,15 @@ window.PROJECTS = [
     github: "https://github.com/KeneOkwoli/Rotating-Picture-Frame",
     cover: "images/rotating-picture-frame/cover.jpg",
     gallery: [
-      { src: "images/rotating-picture-frame/01.jpg", cap: "Finished frame" },
-      { src: "images/rotating-picture-frame/02.jpg", cap: "Internal mechanism" },
-      { src: "images/rotating-picture-frame/03.png", cap: "CAD model" },
-      { src: "images/rotating-picture-frame/04.png", cap: "Wiring" }
+      { video: "images/rotating-picture-frame/belt-drive.mp4", cap: "Testing the belt drive that rotates the photo" },
+      { video: "images/rotating-picture-frame/finished.mp4", cap: "Finished frame on its printed stand" },
+      { src: "images/rotating-picture-frame/01.jpg", cap: "Finished frame from the back, showing the stand" },
+      { src: "images/rotating-picture-frame/02.jpg", cap: "First bench test: Arduino Nano, L298N and geared DC motors" },
+      { src: "images/rotating-picture-frame/03.jpg", cap: "L298N motor driver wiring" },
+      { src: "images/rotating-picture-frame/04.jpg", cap: "Belt test on the rollers inside the enclosure" },
+      { src: "images/rotating-picture-frame/05.jpg", cap: "Electronics, 9V battery and motors fitted in the enclosure" },
+      { src: "images/rotating-picture-frame/06.jpg", cap: "Printed fold-out stand" },
+      { src: "images/rotating-picture-frame/07.jpg", cap: "Printed hinge for the stand" }
     ],
     facts: {
       Hardware: "Arduino Nano, L298N H-bridge, DC motors, PLA frame",
@@ -670,7 +858,7 @@ window.PROJECTS = [
     slug: "light-fixture-mount",
     title: "Outdoor Light Fixture Mount",
     subtitle: "Failure Analysis and Redesign",
-    category: "Household Repair",
+    category: "Home Projects",
     short: "Reverse-engineered a snapped plastic mount and redesigned it in Fusion 360 with a fillet at the failure point.",
     lede: "Rather than copying the broken original, I redesigned it to remove the weakness that caused it to fail.",
     tags: ["Fusion 360", "Reverse engineering", "Failure analysis", "PLA"],

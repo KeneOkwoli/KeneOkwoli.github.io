@@ -59,7 +59,7 @@ Copy any project block in `projects.js`, give it a new `slug`, create `images/<s
 | Field | What it does |
 |---|---|
 | `slug` | URL name, e.g. `pokedex` gives `project.html#pokedex` |
-| `category` | Used by the filter chips (University, Personal, Household Repair, or any new one) |
+| `category` | Used by the filter chips (University, Personal, Home Projects, or any new one) |
 | `featured` | `true` puts it in the Featured section on the home page |
 | `short` | One-line text on the card |
 | `lede` | Intro paragraph on the project page |

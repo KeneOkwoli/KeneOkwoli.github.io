@@ -122,7 +122,7 @@
         <section class="gallery">
           <h2>Gallery</h2>
           <div class="g-grid">${p.gallery.map(g => `<figure class="g-item">${g.video
-            ? `<video src="${esc(g.video)}" autoplay muted loop playsinline preload="metadata"></video>`
+            ? (g.sound ? `<video src="${esc(g.video)}" controls playsinline preload="metadata"></video>` : `<video src="${esc(g.video)}" autoplay muted loop playsinline preload="metadata"></video>`)
             : img(g.src, g.cap || p.title, "zoom")}${g.cap ? `<figcaption>${esc(g.cap)}</figcaption>` : ""}</figure>`).join("")}</div>
         </section>` : ""}
         <nav class="p-nav">
