@@ -242,3 +242,7 @@ footer p { color: var(--muted); margin: 0; }
   .p-cover { aspect-ratio: 4 / 3; }
   .p-nav { grid-template-columns: 1fr; }
 }
+
+/* Covers that are diagrams or screenshots: show the whole image instead of cropping */
+.media.contain, .p-cover.contain { background: #fff; }
+.media.contain img, .p-cover.contain img { object-fit: contain; padding: 12px; }
