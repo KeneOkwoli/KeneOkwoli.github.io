@@ -878,9 +878,12 @@ window.PROJECTS = [
     github: "",
     cover: "images/light-fixture-mount/cover.jpg",
     gallery: [
-      { src: "images/light-fixture-mount/01.jpg", cap: "The failed original" },
-      { src: "images/light-fixture-mount/02.png", cap: "Fusion 360 redesign" },
-      { src: "images/light-fixture-mount/03.jpg", cap: "Printed replacement fitted" }
+      { src: "images/light-fixture-mount/01.jpg", cap: "The failed original: cracked through where the upright meets the base" },
+      { src: "images/light-fixture-mount/02.jpg", cap: "Snapped clean off at the sharp joint" },
+      { src: "images/light-fixture-mount/03.jpg", cap: "Broken base measured on the cutting mat for the redesign" },
+      { src: "images/light-fixture-mount/cad.jpg", cap: "Fusion 360 redesign, keeping the slotted holes and spoked boss, with a fillet added at the joint" },
+      { src: "images/light-fixture-mount/04.jpg", cap: "Redesigned mount sliced and ready to print" },
+      { src: "images/light-fixture-mount/cover.jpg", cap: "The reprinted replacement mount, with the filleted joint" }
     ],
     facts: {
       Software: "Fusion 360",
