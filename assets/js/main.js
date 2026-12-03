@@ -36,7 +36,7 @@
 
   function card(p) {
     return `<a class="card" href="project.html#${esc(p.slug)}" data-cat="${esc(p.category)}">
-      <div class="media">${img(p.cover, p.title)}</div>
+      <div class="media${p.coverFit === "contain" ? " contain" : ""}">${img(p.cover, p.title)}</div>
       <div class="body">
         <div class="cat">${esc(p.category)}${p.year ? " · " + esc(p.year) : ""}</div>
         <h3>${esc(p.title)}</h3>
@@ -112,7 +112,7 @@
           <p class="lede">${esc(p.lede)}</p>
           <div class="tags" style="margin-top:18px">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         </header>
-        <div class="p-cover">${img(p.cover, p.title, "zoom")}</div>
+        <div class="p-cover${p.coverFit === "contain" ? " contain" : ""}">${img(p.cover, p.title, "zoom")}</div>
         ${p.results ? `<div class="results">${p.results.map(r => `<div class="result"><b>${esc(r.v)}</b><span>${esc(r.l)}</span></div>`).join("")}</div>` : ""}
         <div class="p-layout">
           <article class="p-main">${main}</article>

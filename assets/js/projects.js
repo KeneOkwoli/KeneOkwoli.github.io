@@ -258,12 +258,11 @@ window.PROJECTS = [
     lede: "Embedded C firmware for two STM32 Nucleo-F411RE boards: one simulates a Low Earth Orbit satellite, the other a ground station that decrypts, logs and acknowledges every packet.",
     tags: ["STM32", "C / HAL", "Zigbee", "I2C", "AES-128"],
     github: "https://github.com/KeneOkwoli/Orbital-Link",
-    video: { id: "cL9jd19TQ1M" },
-    cover: "images/orbitallink/cover.png",
+    video: { id: "Hqu0IHtYJxg" },
+    cover: "images/orbitallink/cover.jpg",
     gallery: [
-      { src: "images/orbitallink/01.png", cap: "System architecture" },
-      { src: "images/orbitallink/02.jpg", cap: "Satellite and ground station hardware" },
-      { src: "images/orbitallink/03.png", cap: "PuTTY EEPROM telemetry dump" }
+      { src: "images/orbitallink/01.png", cap: "PuTTY terminals: satellite transmissions and ACKs (left), ground station decrypting and logging telemetry with fault counts (right)" },
+      { src: "images/orbitallink/02.jpg", cap: "Satellite and ground station: two STM32 Nucleo-F411RE boards, each with an XBee module" }
     ],
     results: [
       { v: "5 bytes", l: "Telemetry payload" },
@@ -537,15 +536,17 @@ window.PROJECTS = [
     subtitle: "Resource Seeking and Navigation in Webots",
     category: "University",
     year: "2024",
-    short: "A Khepera III robot in Webots that manages hunger, thirst and health using a layered FSM and colour-based perception.",
+    short: "A Khepera III robot in Webots that balances hunger, thirst and health using a state machine, three RGB cameras and IR obstacle avoidance.",
     lede: "An autonomous robot written in C that navigates, avoids obstacles, escapes predators and seeks food and water to keep itself alive.",
     tags: ["Webots", "C", "FSM", "Behavioural robotics"],
     github: "https://github.com/KeneOkwoli/WeBots",
+    coverFit: "contain",
     cover: "images/behaviour-based-robot/cover.png",
     gallery: [
-      { src: "images/behaviour-based-robot/01.png", cap: "Webots terminal output" },
-      { src: "images/behaviour-based-robot/02.png", cap: "Simulation environment" },
-      { src: "images/behaviour-based-robot/03.png", cap: "Resource seeking in progress" }
+      { src: "images/behaviour-based-robot/01.png", cap: "RGB thresholds defined for food (dark green) and water (blue)" },
+      { src: "images/behaviour-based-robot/02.png", cap: "State machine code: switching from Free Roam when thirst or hunger drop" },
+      { src: "images/behaviour-based-robot/03.png", cap: "Console output: thirst crosses its threshold and the robot switches to Search Water" },
+      { src: "images/behaviour-based-robot/04.png", cap: "Motor energy use in each state" }
     ],
     facts: {
       Software: "Webots, C, Khepera III API",
@@ -553,17 +554,25 @@ window.PROJECTS = [
       Skills: "Behaviour-based architectures, perception thresholds, state logic, simulation testing"
     },
     sections: [
+      { h: "Overview", p: [
+        "A Khepera III robot in Webots, programmed in C with a layered, behaviour-based architecture inspired by Brooks' subsumption model. It explores, avoids walls, escapes predators and seeks food and water to keep its internal needs in balance, with no pre-planned route."
+      ]},
       { h: "Process", ul: [
-        "<b>Architecture:</b> a finite state machine with Free Roam, Search Food, Search Water, Escape Predator and Dead states, driven by internal variables and environmental cues.",
-        "<b>Perception:</b> three RGB cameras detect food (dark green) and water (blue), with thresholds retuned after early runs confused ground colours with food.",
-        "<b>Obstacle avoidance:</b> IR proximity readings trigger a reverse and pivot.",
-        "<b>Homeostasis:</b> hunger, thirst and health interact; health regenerates when needs are met and depletes when both are critical.",
-        "<b>Predators:</b> a receiver detects red predators, reducing health and triggering an escape behaviour."
+        "<b>State machine:</b> Free Roam, Search Water, Search Food and Dead states. The robot leaves Free Roam when thirst drops below 5000 or hunger below 4000, and returns once the need is satisfied.",
+        "<b>Perception:</b> started with one camera split into left, middle and right zones, then moved to three independent cameras. Each frame's RGB values are averaged and compared with thresholds for water (blue) and food (dark green).",
+        "<b>Threshold tuning:</b> early runs mistook the light green floor for food, so I compared the RGB values of both and narrowed the dark green range until only food triggered it.",
+        "<b>Homeostasis:</b> thirst and hunger fall every step. Health recovers when both are in their optimal range and drains when both are critical; any reaching zero moves the robot to Dead.",
+        "<b>Obstacle avoidance:</b> any of the eight IR sensors above threshold makes the robot reverse and pivot away, overriding the current behaviour.",
+        "<b>Predators:</b> a receiver listens for a \"Red\" message; when one is nearby the robot loses health and drives away at speed."
+      ]},
+      { h: "Results", ul: [
+        "State transitions happened cleanly at the set thresholds, for example switching to Search Water as soon as thirst went critical.",
+        "Free Roam used the most motor energy (combined speed around 29) against about 18 for each search state, so resource seeking was far more energy-efficient than exploring."
       ]},
       { h: "Key learnings", ul: [
-        "Subsumption-style layering simplifies real-time decisions.",
-        "Colour vision needs careful threshold tuning to avoid false positives.",
-        "Fusing IR, camera and receiver data improves environmental awareness."
+        "Behaviour-based control adapts in real time where a pre-planned (GOFAI) approach would break down once predators make the environment unpredictable.",
+        "Colour thresholds need tuning against real readings to avoid false positives.",
+        "The robot tended to stay near the area with both food and water; adding a reward resource elsewhere would encourage more exploration."
       ]}
     ]
   },
@@ -579,11 +588,10 @@ window.PROJECTS = [
     tags: ["MATLAB", "Robotics Toolbox", "DH parameters", "Kinematics"],
     github: "https://github.com/KeneOkwoli/SCARA-Forward-Kinematics",
     video: { id: "SV4mDW4J6j0" },
+    coverFit: "contain",
     cover: "images/scara-kinematics/cover.png",
     gallery: [
-      { src: "images/scara-kinematics/01.png", cap: "Teaching-mode GUI" },
-      { src: "images/scara-kinematics/02.png", cap: "DH frame assignment" }
-    ],
+],
     facts: {
       Software: "MATLAB, Peter Corke's Robotics Toolbox (RTB 10.4)",
       Hardware: "SCARA RRP, 3 DOF (simulated)",
@@ -593,6 +601,7 @@ window.PROJECTS = [
       { h: "Process", ul: [
         "<b>DH derivation:</b> assigned frames using the standard convention and derived T1, T2, T3 and the full transform analytically.",
         "<b>Forward kinematics:</b> <code>scara_fkine(theta1, theta2, d5)</code> built with <code>Link()</code> and <code>SerialLink()</code>, with input validation on the prismatic joint (0 to 0.2 m).",
+        "<b>Validation:</b> checked against hand-calculated cases, for example the zero configuration giving x = 0.6 m, z = 0.36 m, and full prismatic extension dropping z to 0.16 m.",
         "<b>Teaching mode:</b> a GUI with three sliders, PostSet listeners for live re-plotting, a live x, y, z readout and a DH reference panel.",
         "<b>Essay:</b> analysed in-space servicing and debris removal in the UK, covering signal latency, the £105 million ISAM investment, the Space Industry Act 2018 and dual-use concerns."
       ]},
@@ -647,10 +656,10 @@ window.PROJECTS = [
     lede: "A competitive Connect Four opponent that searches future board states, balancing attack and defence through a custom heuristic.",
     tags: ["Python", "Pygame", "Minimax", "AI"],
     github: "https://github.com/KeneOkwoli/Artificial-Intelligence-Principles",
+    coverFit: "contain",
     cover: "images/connect-four-ai/cover.png",
     gallery: [
-      { src: "images/connect-four-ai/01.png", cap: "Difficulty selection" },
-      { src: "images/connect-four-ai/02.png", cap: "Gameplay" }
+      { src: "images/connect-four-ai/01.png", cap: "Start screen with Easy and Hard difficulty" }
     ],
     facts: {
       Software: "Python, Pygame, NumPy",
@@ -658,14 +667,18 @@ window.PROJECTS = [
     },
     sections: [
       { h: "Process", ul: [
-        "<b>Board:</b> a 6 x 7 NumPy array with move validation and win checking in all directions.",
-        "<b>UI:</b> Pygame board with the token following the mouse and an Easy/Hard difficulty screen.",
-        "<b>AI:</b> recursive Minimax with alpha-beta pruning; search depth sets the difficulty.",
-        "<b>Heuristic:</b> rewards central control and open two- and three-in-a-rows, and heavily penalises letting the opponent set up threes."
+        "<b>Board:</b> a 6 x 7 NumPy array with move validation and win checks across rows, columns and both diagonals.",
+        "<b>UI:</b> Pygame board where the player's token follows the mouse before dropping, plus an Easy/Hard start screen.",
+        "<b>AI:</b> recursive Minimax with alpha-beta pruning, searching one move ahead on Easy and four on Hard.",
+        "<b>Heuristic:</b> scores every window of four cells: +100 for four in a row, +10 for an open three, +5 for an open two, and -80 when the opponent has an open three, so the agent blocks threats as well as building its own."
+      ]},
+      { h: "Outcome", p: [
+        "Pruning kept the AI's moves near-instant even at the deeper Hard setting. In user testing, players found it engaging, with Easy beatable and Hard a genuine challenge."
       ]},
       { h: "Key learnings", ul: [
-        "Heuristics define the agent's personality as much as search depth.",
-        "Balancing depth against response time is crucial for real-time play."
+        "The heuristic weights define the agent's style as much as the search depth.",
+        "Alpha-beta pruning is what makes deeper search usable in real-time play.",
+        "Reinforcement learning across repeated games is a natural next step."
       ]}
     ]
   },
