@@ -167,7 +167,7 @@ window.PROJECTS = [
   /* ---------------------------------------------------------- */
   {
     slug: "pokedex",
-    title: "Pokedex Handheld",
+    title: "Pokedex Handheld (In Development)",
     subtitle: "ESP32-P4 Handheld with Custom PCBs (In Development)",
     category: "Personal",
     year: "2026",
