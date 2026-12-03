@@ -669,6 +669,7 @@ window.PROJECTS = [
     coverFit: "contain",
     cover: "images/connect-four-ai/cover.png",
     gallery: [
+      { video: "images/connect-four-ai/gameplay.mp4", cap: "A full game against the AI agent" },
       { src: "images/connect-four-ai/01.png", cap: "Start screen with Easy and Hard difficulty" }
     ],
     facts: {
