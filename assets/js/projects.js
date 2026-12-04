@@ -178,6 +178,7 @@ window.PROJECTS = [
     github: "https://github.com/KeneOkwoli/PokedexCNN",
     cover: "images/pokedex/cover.jpg",
     gallery: [
+      { video: "images/pokedex/scan-result.mp4", sound: true, cap: "Scan result on the ESP32-P4: Starmie recognised at 100% confidence, with its Pokedex entry (sound on)" },
       { video: "images/pokedex/menu-demo.mp4", cap: "Menu interface running on the screen, navigated with the button PCB" },
       { video: "images/pokedex/lid-hinge.mp4", cap: "Lid hinge motion in the Fusion 360 assembly" },
       { src: "images/pokedex/01.jpg", cap: "First printed body with the screen fitted" },
